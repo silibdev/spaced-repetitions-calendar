@@ -24,9 +24,9 @@ export async function query<T = any>(
 ): Promise<T[]> {
   const sql = getDb();
   // Neon sql.transaction executes statements sequentially in a single HTTP request
-  const results = await (sql as any).transaction([
-    (sql as any)`SET search_path TO db`,
-    (sql as any)(text, params),
+  const results = await sql.transaction([
+    sql.query(`SET search_path TO db`),
+    sql.query(text, params),
   ]);
   // results[1] is the query result rows
   return (results[1] || []) as T[];
