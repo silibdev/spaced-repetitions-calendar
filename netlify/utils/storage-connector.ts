@@ -1,9 +1,9 @@
 import {
-  S3Client,
-  GetObjectCommand,
-  PutObjectCommand,
   DeleteObjectCommand,
   DeleteObjectsCommand,
+  GetObjectCommand,
+  PutObjectCommand,
+  S3Client,
 } from '@aws-sdk/client-s3';
 import { Readable } from 'stream';
 
@@ -13,10 +13,10 @@ let s3ClientInstance: S3Client | null = null;
 
 export function getS3Client(): S3Client {
   if (!s3ClientInstance) {
-    const region = process.env['AWS_REGION'] || 'us-east-1';
-    const accessKeyId = process.env['AWS_ACCESS_KEY_ID'] || '';
-    const secretAccessKey = process.env['AWS_SECRET_ACCESS_KEY'] || '';
-    const endpoint = process.env['AWS_ENDPOINT_URL_S3'];
+    const region = process.env['STORAGE_REGION'] || 'us-east-1';
+    const accessKeyId = process.env['STORAGE_ACCESS_KEY_ID'] || '';
+    const secretAccessKey = process.env['STORAGE_SECRET_ACCESS_KEY'] || '';
+    const endpoint = process.env['STORAGE_ENDPOINT_URL_S3'];
 
     s3ClientInstance = new S3Client({
       region,
